@@ -748,7 +748,8 @@ async function doSearch() {
     const isHVSearch=/healthy\s*(volunteer|control|participant|subject)s?/i.test(cond);
 
     if(!keyword&&!isHVSearch){
-      const condWords=cond.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+      const stopWords=new Set(['disease','disorder','syndrome','condition','conditions','type','types','chronic','acute','advanced','related','associated','based','and','the','with','for','not','are','was','has','had']);
+      const condWords=cond.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!stopWords.has(w));
       allStudies=allStudies.filter(study=>{
         const m=study.protocolSection;
         if(!m)return false;
@@ -1167,7 +1168,7 @@ function buildOverviewHtml(t){
       <span class="d-trust-item">🆓 Free · No ads</span>
     </div>
     <div class="d-disclaimer">Always consult your physician before enrolling in any clinical trial. Contact buttons pre-fill a message indicating potential interest.</div>
-    <div class="d-disclaimer" style="margin-top:6px">For partnership or research collaboration inquiries: <a href="mailto:contact@trialsnearme.app" style="color:var(--gray-2);text-decoration:underline">contact@trialsnearme.app</a></div>
+    <div class="d-disclaimer" style="margin-top:6px">For partnership or research collaboration inquiries: <a href="mailto:contact@trialsnearme.app" style="color:var(--gray-2);text-decoration:underline">contact@trialsnearme.app</a> <button onclick="navigator.clipboard.writeText('contact@trialsnearme.app').then(()=>showToast('📋 Email copied!')).catch(()=>showToast('contact@trialsnearme.app'))" style="background:none;border:1px solid var(--gray-3);border-radius:6px;color:var(--gray-2);cursor:pointer;font-size:10px;padding:2px 7px;margin-left:4px">Copy</button></div>
   `;
 }
 
